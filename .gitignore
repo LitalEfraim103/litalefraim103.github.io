@@ -23,6 +23,9 @@ ChatGPT Image*.png
 *.pptx
 *.pdf
 
+# The research posters are part of the site
+!research/poster/*.pdf
+
 # Python build scripts
 *.py
 slides_data.json
@@ -34,6 +37,7 @@ slides_data.json
 
 # Web-optimized research demo videos are part of the site
 !research/*.mp4
+!projects/*.mp4
 
 # Windows temp files
 ~$*

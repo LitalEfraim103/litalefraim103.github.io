@@ -302,6 +302,10 @@
     .chooser-li { background:#0A66C2; box-shadow:0 4px 18px rgba(10,102,194,0.22); }
     .chooser-li:hover { background:#004182; box-shadow:0 10px 28px rgba(10,102,194,0.35); }
     @media (max-width:520px) { .form-row{grid-template-columns:1fr} .modal-card{padding:1.75rem} }
+    /* ── NAV FIT ── seven links no longer fit one line on narrower desktops */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1320px) { .nav-links { gap: 1.1rem; } }
+    @media (max-width: 1200px) { .nav-links { display: none; } .hamburger { display: flex; } }
   </style>
 </head>
 
@@ -313,6 +317,7 @@
     <a href="about-light.html"      data-i="nav-about">מי אני</a>
     <a href="lectures-light.html"   data-i="nav-lectures">חוסן והשראה</a>
     <a href="technology-light.html" data-i="nav-tech" class="nav-active">ייעוץ וטכנולוגיה</a>
+    <a href="projects-light.html" data-i="nav-projects">מיזמים</a>
     <a href="research-light.html" data-i="nav-research">מחקרים</a>
     <a href="javascript:void(0)"                    data-i="nav-contact" onclick="toggleMenu(); openContactChooser()">צור קשר</a>
   </div>
@@ -326,6 +331,7 @@
       <li><a href="about-light.html"      data-i="nav-about">מי אני</a></li>
       <li><a href="lectures-light.html"   data-i="nav-lectures">חוסן והשראה</a></li>
       <li><a href="technology-light.html" data-i="nav-tech" class="nav-active">ייעוץ וטכנולוגיה</a></li>
+      <li><a href="projects-light.html" data-i="nav-projects">מיזמים</a></li>
       <li><a href="research-light.html" data-i="nav-research">מחקרים</a></li>
       <li><a href="javascript:void(0)"                    data-i="nav-contact" onclick="openContactChooser()">צור קשר</a></li>
     </ul>
@@ -440,7 +446,7 @@
     he: {
       dir:'rtl', lang:'he', logo:'LOGO_HE_T.png',
       pageTitle:'ייעוץ וטכנולוגיה — ליטל אפרים',
-      'nav-home':'דף הבית','nav-about':'מי אני','nav-lectures':'חוסן והשראה','nav-tech':'ייעוץ וטכנולוגיה','nav-research':'מחקרים','nav-contact':'צור קשר',
+      'nav-home':'דף הבית','nav-about':'מי אני','nav-lectures':'חוסן והשראה','nav-tech':'ייעוץ וטכנולוגיה','nav-research':'מחקרים','nav-projects':'מיזמים','nav-contact':'צור קשר',
       themeToggle:'מצב כהה',
       backLink:'חזרה לדף הבית',
       pageEyebrow:'ליווי מקצועי',
@@ -501,7 +507,7 @@
     en: {
       dir:'ltr', lang:'en', logo:'LOGO_EN_T.png',
       pageTitle:'Consulting & Technology — Lital Efraim',
-      'nav-home':'Home','nav-about':'About Me','nav-lectures':'Resilience & Inspiration','nav-tech':'Consulting & Technology','nav-research':'Research','nav-contact':'Contact',
+      'nav-home':'Home','nav-about':'About Me','nav-lectures':'Resilience & Inspiration','nav-tech':'Consulting & Technology','nav-research':'Research','nav-projects':'Ventures','nav-contact':'Contact',
       themeToggle:'Dark Mode',
       backLink:'Back to Home',
       pageEyebrow:'Consulting & Technology',

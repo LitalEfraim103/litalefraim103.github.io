@@ -292,6 +292,12 @@
     .soon-title { font-size: 1.05rem; font-weight: 700; color: var(--beige-light); }
     .soon-sub { font-size: 0.85rem; color: var(--gray); }
 
+    .poster-figure { margin: 0; }
+    .poster-frame { display: block; max-width: 760px; margin: 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid rgba(200,168,122,0.2); box-shadow: 0 16px 45px rgba(0,0,0,0.35); transition: transform 0.3s; }
+    .poster-frame:hover { transform: translateY(-3px); }
+    .poster-frame:focus-visible { outline: 2px solid var(--beige); outline-offset: 3px; }
+    .poster-frame img { width: 100%; height: auto; }
+    .poster-figure .video-caption { max-width: 760px; margin-inline: auto; }
     .video-list { display: flex; flex-direction: column; gap: 1.75rem; }
     .video-frame { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid rgba(200,168,122,0.2); box-shadow: 0 20px 55px rgba(0,0,0,0.45); }
     .video-frame video { width: 100%; height: 100%; display: block; background: #000; }
@@ -413,6 +419,10 @@
     .chooser-li { background:#0A66C2; box-shadow:0 4px 18px rgba(10,102,194,0.22); }
     .chooser-li:hover { background:#004182; box-shadow:0 10px 28px rgba(10,102,194,0.35); }
     @media (max-width:520px) { .form-row{grid-template-columns:1fr} .modal-card{padding:1.75rem} }
+    /* ── NAV FIT ── seven links no longer fit one line on narrower desktops */
+    .nav-links a { white-space: nowrap; }
+    @media (max-width: 1320px) { .nav-links { gap: 1.1rem; } }
+    @media (max-width: 1200px) { .nav-links { display: none; } .hamburger { display: flex; } }
   </style>
 </head>
 
@@ -425,6 +435,7 @@
     <a href="about.html"       data-i="nav-about">מי אני</a>
     <a href="lectures.html"    data-i="nav-lectures">חוסן והשראה</a>
     <a href="technology.html"  data-i="nav-tech">ייעוץ וטכנולוגיה</a>
+    <a href="projects.html" data-i="nav-projects">מיזמים</a>
     <a href="research.html"  data-i="nav-research" class="nav-active">מחקרים</a>
     <a href="javascript:void(0)"         data-i="nav-contact" onclick="toggleMenu(); openContactChooser()">צור קשר</a>
   </div>
@@ -439,6 +450,7 @@
       <li><a href="about.html"       data-i="nav-about">מי אני</a></li>
       <li><a href="lectures.html"    data-i="nav-lectures">חוסן והשראה</a></li>
       <li><a href="technology.html"  data-i="nav-tech">ייעוץ וטכנולוגיה</a></li>
+      <li><a href="projects.html" data-i="nav-projects">מיזמים</a></li>
       <li><a href="research.html"  data-i="nav-research" class="nav-active">מחקרים</a></li>
       <li><a href="javascript:void(0)"         data-i="nav-contact" onclick="openContactChooser()">צור קשר</a></li>
     </ul>
@@ -497,11 +509,12 @@
         </div>
 
         <div class="research-panel" role="tabpanel" id="panel-poster" aria-labelledby="tab-poster" hidden>
-          <div class="research-soon">
-            <span class="soon-mark" aria-hidden="true">◇</span>
-            <p class="soon-title" data-i="posterSoonTitle">הפוסטר יעלה בקרוב</p>
-            <p class="soon-sub" data-i="soonSub">התוכן נמצא בהכנה ויתווסף לעמוד זה.</p>
-          </div>
+          <figure class="poster-figure">
+            <a class="poster-frame" id="posterLink" href="research/poster/tricues-poster-he.pdf" type="application/pdf" target="_blank" rel="noopener">
+              <img id="posterImg" src="research/poster/tricues-poster-he.jpg" alt="פוסטר המחקר: היכן נגמר הרחוב ומתחיל הבניין, אסימטריה כיוונית באזורי מעבר פנים־חוץ" width="2000" height="4858" loading="lazy" />
+            </a>
+            <figcaption class="video-caption" data-i="posterCaption">פוסטר לכנס Cities and Complexity 2026, אוניברסיטת תל אביב, 26.10.2026. לחיצה על הפוסטר פותחת קובץ PDF באיכות מלאה.</figcaption>
+          </figure>
         </div>
 
         <div class="research-panel" role="tabpanel" id="panel-article" aria-labelledby="tab-article" hidden>
@@ -611,7 +624,7 @@
     he: {
       dir:'rtl', lang:'he', logo:'LOGO_HE_T.png',
       pageTitle:"מחקרים | ליטל אפרים",
-      'nav-home':'דף הבית','nav-about':'מי אני','nav-lectures':'חוסן והשראה','nav-tech':'ייעוץ וטכנולוגיה','nav-research':'מחקרים','nav-contact':'צור קשר',
+      'nav-home':'דף הבית','nav-about':'מי אני','nav-lectures':'חוסן והשראה','nav-tech':'ייעוץ וטכנולוגיה','nav-research':'מחקרים','nav-projects':'מיזמים','nav-contact':'צור קשר',
       themeToggle:'מצב בהיר',
       backLink:'חזרה לדף הבית',
       pageEyebrow:"מחקר ופיתוח",
@@ -645,7 +658,9 @@
       tabPoster:"פוסטר",
       tabArticle:"מאמר",
       tabDemo:"הדגמה",
-      posterSoonTitle:"הפוסטר יעלה בקרוב",
+      posterSrc:"research/poster/tricues-poster-he.jpg", posterPdf:"research/poster/tricues-poster-he.pdf",
+      posterAlt:"פוסטר המחקר: היכן נגמר הרחוב ומתחיל הבניין, אסימטריה כיוונית באזורי מעבר פנים־חוץ",
+      posterCaption:"פוסטר לכנס Cities and Complexity 2026, אוניברסיטת תל אביב, 26.10.2026. לחיצה על הפוסטר פותחת קובץ PDF באיכות מלאה.",
       articleSoonTitle:"המאמר יעלה בקרוב",
       soonSub:"התוכן נמצא בהכנה ויתווסף לעמוד זה.",
       demoCaption:"הסרטון מריץ את הפייפליין על צילום פנורמי רציף: שלושה ערוצים (זיהוי אובייקטים, שטח מבנים וסגמנטציה סמנטית) מכריעים כל אחד בנפרד, וההחלטה הסופית מתקבלת מהשילוב ביניהם. טורקיז מסמן פנים, בז׳ מסמן חוץ.",
@@ -655,7 +670,7 @@
     en: {
       dir:'ltr', lang:'en', logo:'LOGO_EN_T.png',
       pageTitle:"Research | Lital Efraim",
-      'nav-home':'Home','nav-about':'About Me','nav-lectures':'Resilience & Inspiration','nav-tech':'Consulting & Technology','nav-research':'Research','nav-contact':'Contact',
+      'nav-home':'Home','nav-about':'About Me','nav-lectures':'Resilience & Inspiration','nav-tech':'Consulting & Technology','nav-research':'Research','nav-projects':'Ventures','nav-contact':'Contact',
       themeToggle:'Light Mode',
       backLink:'Back to Home',
       pageEyebrow:"Research & Development",
@@ -689,7 +704,9 @@
       tabPoster:"Poster",
       tabArticle:"Paper",
       tabDemo:"Demo",
-      posterSoonTitle:"Poster coming soon",
+      posterSrc:"research/poster/tricues-poster-en.jpg", posterPdf:"research/poster/tricues-poster-en.pdf",
+      posterAlt:"Research poster: Where the street ends and the building begins, directional asymmetry in indoor-outdoor transition zones",
+      posterCaption:"Poster for Cities and Complexity 2026, Tel Aviv University, 26.10.2026. Click the poster to open the full-quality PDF.",
       articleSoonTitle:"Paper coming soon",
       soonSub:"This content is in preparation and will be added here.",
       demoCaption:"The video runs the pipeline on continuous panoramic footage: three channels (object detection, building area and semantic segmentation) each make their own call, and the final decision is fused from all three. Turquoise marks indoor, beige marks outdoor.",
@@ -730,6 +747,11 @@
     const kw = document.getElementById('rKeywords');
     if (!kw) throw new Error('Missing #rKeywords');
     kw.innerHTML = d.keywords.map(k => '<li>' + k + '</li>').join('');
+    const poster = document.getElementById('posterImg');
+    if (!poster) throw new Error('Missing #posterImg');
+    poster.src = d.posterSrc;
+    poster.alt = d.posterAlt;
+    document.getElementById('posterLink').href = d.posterPdf;
     const videos = document.querySelectorAll('.demo-video');
     if (!videos.length) throw new Error('Missing .demo-video players');
     videos.forEach(video => {
