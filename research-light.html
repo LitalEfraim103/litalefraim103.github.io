@@ -410,7 +410,7 @@
         <span class="page-eyebrow" data-i="pageEyebrow">מחקר ופיתוח</span>
         <h1 class="page-h1" data-i="pageH1">מחקרים</h1>
         <p class="page-lead" data-i="pageLead">מחקר יישומי בראייה ממוחשבת ובבינה מלאכותית מרחבית: מהשאלה המחקרית, דרך האלגוריתם ועד הדגמה בשטח.</p>
-        <p class="page-intro fade-up" data-i="servicesIntro">לכל מחקר מצורפים פוסטר, מאמר והדגמה של התוצאות.</p>
+        <p class="page-intro fade-up" data-i="servicesIntro">לכל מחקר מצורפים חומרים נלווים: פוסטר, מאמר או הדגמה של התוצאות.</p>
       </div>
       <img class="page-hero-logo" id="heroLogo" src="LOGO_HE_T.png" alt="ליטל אפרים" />
     </div>
@@ -423,7 +423,7 @@
         <span class="research-tag" data-i="rTag">ראייה ממוחשבת · ניווט מרחבי</span>
         <h2 class="research-title" data-i="rTitle">זיהוי מעברים בין פנים מבנה לבין סביבה חיצונית על בסיס תמונת פנורמה 360 מעלות</h2>
         <p class="research-abstract" data-i="rAbstract">מסגרת לניתוח סצנה בפנורמה של 360 מעלות, המשלבת שלושה סוגי רמזים: מבני, סמנטי וברמת האובייקטים. השילוב ביניהם מאפשר לזהות את הרגע שבו אדם עובר מבחוץ אל תוך מבנה, או בכיוון ההפוך.</p>
-        <ul class="research-keywords" id="rKeywords">
+        <ul class="research-keywords" data-kw="keywords">
           <li>פנורמה 360°</li>
           <li>סגמנטציה סמנטית</li>
           <li>זיהוי אובייקטים</li>
@@ -433,12 +433,12 @@
         </ul>
 
         <div class="research-tabs" role="tablist">
-          <button class="research-tab" role="tab" id="tab-poster"  aria-controls="panel-poster"  aria-selected="false" tabindex="-1" onclick="selectTab('poster')"  data-i="tabPoster">פוסטר</button>
-          <button class="research-tab" role="tab" id="tab-article" aria-controls="panel-article" aria-selected="false" tabindex="-1" onclick="selectTab('article')" data-i="tabArticle">מאמר</button>
-          <button class="research-tab" role="tab" id="tab-demo"    aria-controls="panel-demo"    aria-selected="true"  tabindex="0"  onclick="selectTab('demo')"    data-i="tabDemo">הדגמה</button>
+          <button class="research-tab" role="tab" id="io-transition-tab-poster"  aria-controls="io-transition-panel-poster"  aria-selected="false" tabindex="-1" onclick="selectTab(this)" data-i="tabPoster">פוסטר</button>
+          <button class="research-tab" role="tab" id="io-transition-tab-article" aria-controls="io-transition-panel-article" aria-selected="false" tabindex="-1" onclick="selectTab(this)" data-i="tabArticle">מאמר</button>
+          <button class="research-tab" role="tab" id="io-transition-tab-demo"    aria-controls="io-transition-panel-demo"    aria-selected="true"  tabindex="0"  onclick="selectTab(this)" data-i="tabDemo">הדגמה</button>
         </div>
 
-        <div class="research-panel" role="tabpanel" id="panel-poster" aria-labelledby="tab-poster" hidden>
+        <div class="research-panel" role="tabpanel" id="io-transition-panel-poster" aria-labelledby="io-transition-tab-poster" hidden>
           <figure class="poster-figure">
             <a class="poster-frame" id="posterLink" href="research/poster/tricues-poster-he.pdf" type="application/pdf" target="_blank" rel="noopener">
               <img id="posterImg" src="research/poster/tricues-poster-he.jpg" alt="פוסטר המחקר: היכן נגמר הרחוב ומתחיל הבניין, אסימטריה כיוונית באזורי מעבר פנים־חוץ" width="2000" height="4858" loading="lazy" />
@@ -447,7 +447,7 @@
           </figure>
         </div>
 
-        <div class="research-panel" role="tabpanel" id="panel-article" aria-labelledby="tab-article" hidden>
+        <div class="research-panel" role="tabpanel" id="io-transition-panel-article" aria-labelledby="io-transition-tab-article" hidden>
           <div class="research-soon">
             <span class="soon-mark" aria-hidden="true">◇</span>
             <p class="soon-title" data-i="articleSoonTitle">המאמר יעלה בקרוב</p>
@@ -455,7 +455,7 @@
           </div>
         </div>
 
-        <div class="research-panel" role="tabpanel" id="panel-demo" aria-labelledby="tab-demo">
+        <div class="research-panel" role="tabpanel" id="io-transition-panel-demo" aria-labelledby="io-transition-tab-demo">
           <div class="video-list">
           <div class="video-frame" dir="ltr">
             <video class="demo-video" controls preload="metadata" playsinline poster="research/io-transition-poster-he.jpg"
@@ -483,6 +483,47 @@
           </div>
           </div>
           <p class="video-caption" data-i="demoCaption">הסרטון מריץ את הפייפליין על צילום פנורמי רציף: שלושה ערוצים (זיהוי אובייקטים, שטח מבנים וסגמנטציה סמנטית) מכריעים כל אחד בנפרד, וההחלטה הסופית מתקבלת מהשילוב ביניהם. טורקיז מסמן פנים, בז׳ מסמן חוץ.</p>
+        </div>
+      </article>
+
+      <article class="research-card fade-up" id="io-dfpe">
+        <span class="research-tag" data-i="r2Tag">ראייה ממוחשבת · מיפוי פנים מבנה</span>
+        <h2 class="research-title" data-i="r2Title">שחזור תוכנית קומה מודע-מעברים מסרטוני 360 מעלות שצולמו בתנאי שטח</h2>
+        <p class="research-abstract" data-i="r2Abstract">שיטות לשחזור תוכנית קומה מסרטוני 360 מעלות מניחות בדרך כלל שכל הצילום מתבצע בתוך המבנה. בהליכה אמיתית המצלמה עוברת בין הרחוב, הכניסה והחללים הפנימיים. המחקר מציב מסווג פנים-חוץ תלת-ערוצי לפני <bdi dir="ltr">360-DFPE</bdi>, כך שרק פריימים מתוך המבנה מוזנים לשערוך פריסת החדרים, והגאומטריה של החוץ אינה נכנסת לתוכנית.</p>
+        <ul class="research-keywords" data-kw="r2Keywords">
+          <li>וידאו 360 מעלות</li>
+          <li>שחזור תוכנית קומה</li>
+          <li>שערוך פריסת חדרים</li>
+          <li>מעברי פנים-חוץ</li>
+          <li>צילום בתנאי שטח</li>
+          <li>ראייה ממוחשבת</li>
+        </ul>
+
+        <div class="research-tabs" role="tablist">
+          <button class="research-tab" role="tab" id="io-dfpe-tab-article" aria-controls="io-dfpe-panel-article" aria-selected="false" tabindex="-1" onclick="selectTab(this)" data-i="tabArticle">מאמר</button>
+          <button class="research-tab" role="tab" id="io-dfpe-tab-demo"    aria-controls="io-dfpe-panel-demo"    aria-selected="true"  tabindex="0"  onclick="selectTab(this)" data-i="tabDemo">הדגמה</button>
+        </div>
+
+        <div class="research-panel" role="tabpanel" id="io-dfpe-panel-article" aria-labelledby="io-dfpe-tab-article" hidden>
+          <div class="research-soon">
+            <span class="soon-mark" aria-hidden="true">◇</span>
+            <p class="soon-title" data-i="articleSoonTitle">המאמר יעלה בקרוב</p>
+            <p class="soon-sub" data-i="soonSub">התוכן נמצא בהכנה ויתווסף לעמוד זה.</p>
+          </div>
+        </div>
+
+        <div class="research-panel" role="tabpanel" id="io-dfpe-panel-demo" aria-labelledby="io-dfpe-tab-demo">
+          <div class="video-list">
+          <div class="video-frame" dir="ltr">
+            <video class="demo-video" controls preload="metadata" playsinline poster="research/io-dfpe-033-poster-he-light.jpg"
+                   data-src-he="research/io-dfpe-033-he-light.mp4" data-src-en="research/io-dfpe-033-en-light.mp4"
+                   data-poster-he="research/io-dfpe-033-poster-he-light.jpg" data-poster-en="research/io-dfpe-033-poster-en-light.jpg">
+              <source src="research/io-dfpe-033-he-light.mp4" type="video/mp4" />
+              <span data-i="videoFallback">הדפדפן שלך אינו תומך בהצגת וידאו.</span>
+            </video>
+          </div>
+          </div>
+          <p class="video-caption" data-i="r2DemoCaption">הסרטון מציג הליכה רציפה דרך מבנה מגורים. שלושת הערוצים מכריעים בכל פריים אם המצלמה בפנים או בחוץ, ורק פריימים שסווגו כפנים נכנסים לשחזור תוכנית הקומה (<bdi dir="ltr">360-DFPE</bdi> עם פריסות חדרים של LGT-Net). שורת ״קלט DFPE״ בציר הזמן מסמנת אילו קטעים הוזנו למיפוי, ובמפה נבנים הקירות ומסלול המצלמה תוך כדי ההליכה.</p>
         </div>
       </article>
     </div>
@@ -565,7 +606,7 @@
       contactDesc:"רוצים לשמוע עוד, לשתף פעולה במחקר או להזמין הרצאה בנושא? אשמח לדבר.",
       contactCta:'צרו קשר', contactWa:'WhatsApp',
       waUrl:"https://wa.me/972559894650?text=%D7%94%D7%99%D7%99%20%D7%9C%D7%99%D7%98%D7%9C%2C%20%D7%90%D7%A0%D7%99%20%D7%9E%D7%AA%D7%A2%D7%A0%D7%99%D7%99%D7%9F/%D7%AA%20%D7%91%D7%9E%D7%97%D7%A7%D7%A8%20%D7%A9%D7%9C%D7%9A",
-      chooserTitle:'��ברו איתי', chooserSub:'בח��ו את הדרך המועדפת עליכם', chooserBtnWa:'WhatsApp', chooserBtnForm:'טופס פנייה', chooserBtnLi:'LinkedIn',
+      chooserTitle:'דברו איתי', chooserSub:'בחרו את הדרך המועדפת עליכם', chooserBtnWa:'WhatsApp', chooserBtnForm:'טופס פנייה', chooserBtnLi:'LinkedIn',
       modalTitle:'בואו נדבר', modalSubtitle:'השאירו פרטים ואחזור אליכם בהקדם',
       labelName:'שם מלא *', labelPhone:'טלפון', labelEmail:'אימייל *', labelMsg:'הודעה *',
       phName:'ישראל ישראלי', phPhone:'050-0000000', phMsg:'ספרו לי במה אוכל לעזור...',
@@ -578,7 +619,7 @@
       footerTxt:'© ליטל אפרים | כל הזכויות שמורות',
       footerTag:'הדרך מתחילה בדיוק',
       footerHome:'דף הבית',
-      servicesIntro:"לכל מחקר מצורפים פוסטר, מאמר והדגמה של התוצאות.",
+      servicesIntro:"לכל מחקר מצורפים חומרים נלווים: פוסטר, מאמר או הדגמה של התוצאות.",
       rTag:"ראייה ממוחשבת · ניווט מרחבי",
       rTitle:"זיהוי מעברים בין פנים מבנה לבין סביבה חיצונית על בסיס תמונת פנורמה 360 מעלות",
       rAbstract:"מסגרת לניתוח סצנה בפנורמה של 360 מעלות, המשלבת שלושה סוגי רמזים: מבני, סמנטי וברמת האובייקטים. השילוב ביניהם מאפשר לזהות את הרגע שבו אדם עובר מבחוץ אל תוך מבנה, או בכיוון ההפוך.",
@@ -592,6 +633,11 @@
       soonSub:"התוכן נמצא בהכנה ויתווסף לעמוד זה.",
       demoCaption:"הסרטון מריץ את הפייפליין על צילום פנורמי רציף: שלושה ערוצים (זיהוי אובייקטים, שטח מבנים וסגמנטציה סמנטית) מכריעים כל אחד בנפרד, וההחלטה הסופית מתקבלת מהשילוב ביניהם. טורקיז מסמן פנים, בז׳ מסמן חוץ.",
       keywords:["פנורמה 360°", "סגמנטציה סמנטית", "זיהוי אובייקטים", "מעברי פנים-חוץ", "ראייה ממוחשבת", "למידה עמוקה"],
+      r2Tag:"ראייה ממוחשבת · מיפוי פנים מבנה",
+      r2Title:"שחזור תוכנית קומה מודע-מעברים מסרטוני 360 מעלות שצולמו בתנאי שטח",
+      r2Abstract:"שיטות לשחזור תוכנית קומה מסרטוני 360 מעלות מניחות בדרך כלל שכל הצילום מתבצע בתוך המבנה. בהליכה אמיתית המצלמה עוברת בין הרחוב, הכניסה והחללים הפנימיים. המחקר מציב מסווג פנים-חוץ תלת-ערוצי לפני <bdi dir=\"ltr\">360-DFPE</bdi>, כך שרק פריימים מתוך המבנה מוזנים לשערוך פריסת החדרים, והגאומטריה של החוץ אינה נכנסת לתוכנית.",
+      r2Keywords:["וידאו 360 מעלות", "שחזור תוכנית קומה", "שערוך פריסת חדרים", "מעברי פנים-חוץ", "צילום בתנאי שטח", "ראייה ממוחשבת"],
+      r2DemoCaption:"הסרטון מציג הליכה רציפה דרך מבנה מגורים. שלושת הערוצים מכריעים בכל פריים אם המצלמה בפנים או בחוץ, ורק פריימים שסווגו כפנים נכנסים לשחזור תוכנית הקומה (<bdi dir=\"ltr\">360-DFPE</bdi> עם פריסות חדרים של LGT-Net). שורת ״קלט DFPE״ בציר הזמן מסמנת אילו קטעים הוזנו למיפוי, ובמפה נבנים הקירות ומסלול המצלמה תוך כדי ההליכה.",
       videoFallback:"הדפדפן שלך אינו תומך בהצגת וידאו."
     },
     en: {
@@ -624,7 +670,7 @@
       footerTxt:'© Lital Efraim | All Rights Reserved',
       footerTag:'The Journey Begins with Precision',
       footerHome:'Home',
-      servicesIntro:"Each project comes with a poster, a paper and a demonstration of the results.",
+      servicesIntro:"Each project comes with supporting material: a poster, a paper or a demonstration of the results.",
       rTag:"Computer Vision · Spatial Navigation",
       rTitle:"Indoor-Outdoor Transition Detection from 360° Panoramic Imagery",
       rAbstract:"A tri-cue 360-degree scene analysis framework that fuses structural, semantic and object-level evidence to detect the moment a person crosses from outdoors into a building, or back.",
@@ -638,21 +684,30 @@
       soonSub:"This content is in preparation and will be added here.",
       demoCaption:"The video runs the pipeline on continuous panoramic footage: three channels (object detection, building area and semantic segmentation) each make their own call, and the final decision is fused from all three. Turquoise marks indoor, beige marks outdoor.",
       keywords:["360° Panorama", "Semantic Segmentation", "Object Detection", "Indoor-Outdoor Transitions", "Computer Vision", "Deep Learning"],
+      r2Tag:"Computer Vision · Indoor Mapping",
+      r2Title:"Transition-Aware Floor Plan Reconstruction from In-the-Wild 360° Video",
+      r2Abstract:"Floor plan reconstruction from 360° video usually assumes the whole recording takes place inside the building. Real walks do not stay indoors: the camera moves between the street, the entrance and the interior. This work places a tri-cue indoor-outdoor classifier in front of 360-DFPE, so only indoor frames reach the room layout estimator and outdoor geometry stays out of the plan.",
+      r2Keywords:["360° Video", "Floor Plan Reconstruction", "Room Layout Estimation", "Indoor-Outdoor Transitions", "In-the-Wild Capture", "Computer Vision"],
+      r2DemoCaption:"The video follows a continuous walk through a residential building. The three channels decide on every frame whether the camera is indoors or outdoors, and only frames classified as indoor enter floor plan reconstruction (360-DFPE with LGT-Net room layouts). The DFPE Input row on the timeline marks which segments were fed to the mapper, while the map builds walls and the camera path as the walk unfolds.",
       videoFallback:"Your browser does not support video playback."
     }
   };
 
-  // ── RESEARCH TABS ──
-  const TAB_IDS = ['poster', 'article', 'demo'];
-  function selectTab(id) {
-    if (!TAB_IDS.includes(id)) throw new Error('Unknown research tab: ' + id);
-    TAB_IDS.forEach(t => {
-      const on = t === id;
-      const tab = document.getElementById('tab-' + t);
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-      tab.tabIndex = on ? 0 : -1;
-      document.getElementById('panel-' + t).hidden = !on;
-      if (!on) document.querySelectorAll('#panel-' + t + ' video').forEach(v => v.pause());
+  // ── RESEARCH TABS (each research card has its own tablist) ──
+  function tabsOf(tab) {
+    const list = tab && tab.closest('[role="tablist"]');
+    if (!list) throw new Error('Research tab is not inside a tablist');
+    return Array.from(list.querySelectorAll('[role="tab"]'));
+  }
+  function selectTab(tab) {
+    tabsOf(tab).forEach(t => {
+      const on = t === tab;
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (!panel) throw new Error('Missing panel for research tab: ' + t.id);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+      if (!on) panel.querySelectorAll('video').forEach(v => v.pause());
     });
   }
   document.addEventListener('keydown', e => {
@@ -661,19 +716,23 @@
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     const rtl = document.documentElement.getAttribute('dir') === 'rtl';
     const step = (e.key === 'ArrowRight') !== rtl ? 1 : -1;
-    const idx = TAB_IDS.indexOf(cur.id.replace('tab-', ''));
-    const next = TAB_IDS[(idx + step + TAB_IDS.length) % TAB_IDS.length];
+    const tabs = tabsOf(cur);
+    const next = tabs[(tabs.indexOf(cur) + step + tabs.length) % tabs.length];
     selectTab(next);
-    document.getElementById('tab-' + next).focus();
+    next.focus();
     e.preventDefault();
   });
 
   // ── DEMO VIDEOS + KEYWORDS (per language) ──
   function applyResearchLang(lang) {
     const d = T[lang];
-    const kw = document.getElementById('rKeywords');
-    if (!kw) throw new Error('Missing #rKeywords');
-    kw.innerHTML = d.keywords.map(k => '<li>' + k + '</li>').join('');
+    const kwLists = document.querySelectorAll('[data-kw]');
+    if (!kwLists.length) throw new Error('Missing research keyword lists');
+    kwLists.forEach(ul => {
+      const words = d[ul.dataset.kw];
+      if (!Array.isArray(words)) throw new Error('Missing ' + lang + ' keywords: ' + ul.dataset.kw);
+      ul.innerHTML = words.map(k => '<li>' + k + '</li>').join('');
+    });
     const poster = document.getElementById('posterImg');
     if (!poster) throw new Error('Missing #posterImg');
     poster.src = d.posterSrc;
