@@ -205,6 +205,29 @@
     .gw-tech:hover { box-shadow: 0 20px 65px rgba(13,148,136,0.14), 0 4px 28px rgba(13,148,136,0.08); }
     .gw-tech::before { background: radial-gradient(ellipse at top start, rgba(13,148,136,0.05), transparent 60%); }
 
+    /* Research — TEAL-BLUE accents */
+    .gw-research {
+      border-color: rgba(14,116,144,0.2);
+      box-shadow: 0 4px 28px rgba(14,116,144,0.08), 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .gw-research:hover { box-shadow: 0 20px 65px rgba(14,116,144,0.15), 0 4px 28px rgba(14,116,144,0.08); }
+    .gw-research::before { background: radial-gradient(ellipse at top start, rgba(14,116,144,0.05), transparent 60%); }
+    .gw-research .card-pill    { background: rgba(14,116,144,0.08); color: var(--teal-dark); border: 1px solid rgba(14,116,144,0.22); }
+    .gw-research .card-heading { color: var(--teal-dark); }
+    .gw-research .card-cta     { color: var(--teal-dark); }
+
+    /* Ventures — WINE accents (matches projects-light.html), full width */
+    .gw-venture {
+      grid-column: 1 / -1;
+      border-color: rgba(107,25,41,0.22);
+      box-shadow: 0 4px 28px rgba(107,25,41,0.1), 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .gw-venture:hover { box-shadow: 0 20px 65px rgba(107,25,41,0.18), 0 4px 28px rgba(107,25,41,0.1); }
+    .gw-venture::before { background: radial-gradient(ellipse at top start, rgba(107,25,41,0.06), transparent 60%); }
+    .gw-venture .card-pill    { background: rgba(107,25,41,0.08); color: var(--wine-rose); border: 1px solid rgba(107,25,41,0.2); }
+    .gw-venture .card-heading { color: var(--wine); }
+    .gw-venture .card-cta     { color: var(--wine-vivid); }
+
     .card-pill {
       display: inline-block; padding: 0.25rem 0.75rem; border-radius: 50px;
       font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em;
@@ -531,6 +554,38 @@
       </div>
     </div>
 
+    <!-- מחקרים -->
+    <div style="margin-top:3.5rem">
+      <h2 class="section-heading" data-i="sectionResearch">מחקרים</h2>
+      <div class="gateway">
+        <a href="research-light.html#io-transition" class="gateway-card gw-research fade-up">
+          <span class="card-pill" data-i="pillRes1">ראייה ממוחשבת · ניווט מרחבי</span>
+          <h3 class="card-heading" data-i="gwRes1Title">זיהוי מעברים בין פנים מבנה לבין סביבה חיצונית על בסיס תמונת פנורמה 360 מעלות</h3>
+          <p class="card-body" data-i="gwRes1Body">שילוב של רמזים מבניים, סמנטיים וברמת האובייקטים מזהה את הרגע שבו אדם נכנס למבנה או יוצא ממנו.</p>
+          <span class="card-cta" data-i="gwResCta">לפרטי המחקר ›</span>
+        </a>
+        <a href="research-light.html#io-dfpe" class="gateway-card gw-research fade-up">
+          <span class="card-pill" data-i="pillRes2">ראייה ממוחשבת · מיפוי פנים מבנה</span>
+          <h3 class="card-heading" data-i="gwRes2Title">שחזור תוכנית קומה מודע-מעברים מסרטוני 360 מעלות שצולמו בתנאי שטח</h3>
+          <p class="card-body" data-i="gwRes2Body">מסווג פנים-חוץ מסנן את הסרטון, כך שרק קטעים מתוך המבנה נכנסים לשחזור תוכנית הקומה.</p>
+          <span class="card-cta" data-i="gwResCta">לפרטי המחקר ›</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- מיזמים -->
+    <div style="margin-top:3.5rem">
+      <h2 class="section-heading" data-i="sectionVentures">מיזמים</h2>
+      <div class="gateway">
+        <a href="projects-light.html" class="gateway-card gw-venture fade-up">
+          <span class="card-pill" data-i="pillVen1">מיזם 01 · טכנולוגיה חברתית</span>
+          <h3 class="card-heading" data-i="gwVen1Title">מפת זכות</h3>
+          <p class="card-body" data-i="gwVen1Body">פלטפורמה דיגיטלית למיצוי זכויות חברתיות בישראל: עונים על כמה שאלות בשפה פשוטה ומקבלים רשימה אישית של זכויות, עם הסבר ברור וקישור למקור.</p>
+          <span class="card-cta" data-i="gwVenCta">לפרטי המיזם ›</span>
+        </a>
+      </div>
+    </div>
+
     <!-- מצפן אישי ומקצועי -->
     <div style="margin-top:3.5rem">
       <h2 class="section-heading" data-i="sectionValues">מצפן אישי ומקצועי</h2>
@@ -615,6 +670,18 @@
       gwLecTitle:'חוסן והשראה', gwLecBody:'הרצאות מעוררות השראה עם כלים מעשיים לחוסן, לארגונים, אנשי חינוך ואנשי טיפול', gwLecCta:'גלה עוד ›',
       gwTechTitle:'ייעוץ וטכנולוגיה', gwTechBody:'מיפוי גיאוגרפי, בינה מלאכותית, ראייה ממוחשבת ועיבוד נתונים מרחביים לתעשייה', gwTechCta:'גלה עוד ›',
       sectionServices:'מרחבי עשייה', sectionValues:'מצפן אישי ומקצועי',
+      sectionResearch:'מחקרים', sectionVentures:'מיזמים',
+      pillRes1:'ראייה ממוחשבת · ניווט מרחבי',
+      gwRes1Title:'זיהוי מעברים בין פנים מבנה לבין סביבה חיצונית על בסיס תמונת פנורמה 360 מעלות',
+      gwRes1Body:'שילוב של רמזים מבניים, סמנטיים וברמת האובייקטים מזהה את הרגע שבו אדם נכנס למבנה או יוצא ממנו.',
+      pillRes2:'ראייה ממוחשבת · מיפוי פנים מבנה',
+      gwRes2Title:'שחזור תוכנית קומה מודע-מעברים מסרטוני 360 מעלות שצולמו בתנאי שטח',
+      gwRes2Body:'מסווג פנים-חוץ מסנן את הסרטון, כך שרק קטעים מתוך המבנה נכנסים לשחזור תוכנית הקומה.',
+      gwResCta:'לפרטי המחקר ›',
+      pillVen1:'מיזם 01 · טכנולוגיה חברתית',
+      gwVen1Title:'מפת זכות',
+      gwVen1Body:'פלטפורמה דיגיטלית למיצוי זכויות חברתיות בישראל: עונים על כמה שאלות בשפה פשוטה ומקבלים רשימה אישית של זכויות, עם הסבר ברור וקישור למקור.',
+      gwVenCta:'לפרטי המיזם ›',
       scrollHint:'גלול למטה',
       val1T:'דיוק', val1X:'מחויבות חסרת פשרות לנתונים הנדסיים מוחלטים<br>והבחנה דקה ורגישה של צרכי הנפש',
       val2T:'ניווט', val2X:'יצירת נתיב וסדר בתוך מרחבים מורכבים —<br>גיאוגרפיים ורגשיים כאחד',
@@ -644,6 +711,18 @@
       gwLecTitle:'Resilience & Inspiration', gwLecBody:'Inspiring lectures with practical resilience tools for organizations, educators and therapists', gwLecCta:'Explore ›',
       gwTechTitle:'Consulting & Technology', gwTechBody:'Geographic mapping, AI, computer vision and spatial data processing for industry', gwTechCta:'Explore ›',
       sectionServices:'Areas of Practice', sectionValues:'Personal & Professional Compass',
+      sectionResearch:'Research', sectionVentures:'Ventures',
+      pillRes1:'Computer Vision · Spatial Navigation',
+      gwRes1Title:'Indoor-Outdoor Transition Detection from 360° Panoramic Imagery',
+      gwRes1Body:'Structural, semantic and object-level cues are fused to detect the moment a person enters or leaves a building.',
+      pillRes2:'Computer Vision · Indoor Mapping',
+      gwRes2Title:'Transition-Aware Floor Plan Reconstruction from In-the-Wild 360° Video',
+      gwRes2Body:'An indoor-outdoor classifier filters the video, so only footage from inside the building reaches floor plan reconstruction.',
+      gwResCta:'View research ›',
+      pillVen1:'Venture 01 · Social Technology',
+      gwVen1Title:'Rights Map (Mapat Zchut)',
+      gwVen1Body:'A digital platform for claiming social rights in Israel: answer a few plain-language questions and get a personal list of rights, each with a clear explanation and a link to its source.',
+      gwVenCta:'View venture ›',
       scrollHint:'Scroll down',
       val1T:'Precision', val1X:'Uncompromising commitment to absolute engineering data and nuanced understanding of human needs',
       val2T:'Navigation', val2X:'Creating pathways and order within complex spaces — geographic and emotional alike',
