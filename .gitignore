@@ -43,3 +43,9 @@ slides_data.json
 ~$*
 Thumbs.db
 desktop.ini
+
+# SEO build script (local tool, not part of the website)
+seo_build.mjs
+
+# Local snapshot of the site before the 1.12.2026 update (also in git history at 971c16b)
+VERSION_01122026/

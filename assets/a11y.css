@@ -1,0 +1,255 @@
+/* ==========================================================================
+   a11y.css: the accessibility menu and the page adjustments it switches on.
+   Modeled on the accessibility menus of large Israeli sites (government,
+   health funds, news): a fixed round button that opens a panel of toggles.
+   Every page adjustment is a class on <html>, set by assets/a11y.js.
+   The menu itself (.a11y-ui) is excluded from the page adjustments so it
+   always stays readable.
+   ========================================================================== */
+
+/* ── Skip link ─────────────────────────────────────────────────────── */
+.a11y-skip {
+  position: fixed; top: 0.75rem; left: 50%; z-index: 10002;
+  transform: translate(-50%, -200%);
+  padding: 0.7rem 1.4rem; border-radius: 10px;
+  background: #0F172A; color: #FFFFFF; font: 700 16px/1.3 'Heebo', Arial, sans-serif;
+  text-decoration: none; border: 3px solid #FFB000;
+}
+.a11y-skip:focus { transform: translate(-50%, 0); outline: none; }
+
+/* ── Screen-reader-only text ───────────────────────────────────────── */
+.a11y-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ── Theme tokens for the menu ─────────────────────────────────────── */
+.a11y-ui {
+  --a-bg: #FFFFFF; --a-text: #0F172A; --a-muted: #475569; --a-line: rgba(15, 23, 42, 0.12);
+  --a-tile: #F5F1EA; --a-tile-hover: #EDE5D8; --a-accent: #0E7490; --a-accent-text: #FFFFFF;
+  --a-head: #0E7490; --a-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+  font: 400 15px/1.45 'Heebo', Arial, sans-serif;
+}
+.a11y-ui[data-lang="en"] { font-family: 'Inter', Arial, sans-serif; }
+:root[data-theme="dark"] .a11y-ui {
+  --a-bg: #131E35; --a-text: #F1F5F9; --a-muted: #A8B4C6; --a-line: rgba(255, 255, 255, 0.12);
+  --a-tile: #1A2540; --a-tile-hover: #22304F; --a-accent: #14B8A6; --a-accent-text: #04201D;
+  --a-head: #0E7490; --a-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.a11y-ui *, .a11y-ui *::before, .a11y-ui *::after { box-sizing: border-box; }
+
+/* ── Floating button (bottom left, opposite the WhatsApp button) ───── */
+.a11y-toggle {
+  position: fixed; left: 24px; bottom: 24px; z-index: 10000;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #0E7490; color: #FFFFFF; border: 3px solid #FFFFFF; cursor: pointer;
+  box-shadow: 0 6px 20px rgba(14, 116, 144, 0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.a11y-toggle:hover { transform: scale(1.08); box-shadow: 0 8px 26px rgba(14, 116, 144, 0.6); }
+.a11y-toggle:focus-visible { outline: 3px solid #FFB000; outline-offset: 3px; }
+.a11y-toggle svg { width: 32px; height: 32px; }
+.a11y-toggle .a11y-badge {
+  position: absolute; top: -3px; right: -3px; width: 16px; height: 16px; border-radius: 50%;
+  background: #FFB000; border: 2px solid #FFFFFF; display: none;
+}
+.a11y-toggle.has-settings .a11y-badge { display: block; }
+
+/* ── Panel ─────────────────────────────────────────────────────────── */
+.a11y-panel {
+  position: fixed; left: 24px; bottom: 92px; z-index: 10001;
+  width: 372px; max-height: min(660px, calc(100vh - 180px)); overflow-y: auto; overscroll-behavior: contain;
+  scroll-padding-top: 72px;
+  background: var(--a-bg); color: var(--a-text);
+  border: 1px solid var(--a-line); border-radius: 18px; box-shadow: var(--a-shadow);
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-head {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 14px 18px; background: var(--a-head); color: #FFFFFF;
+}
+.a11y-ui .a11y-title { margin: 0; font-size: 18px; font-weight: 700; color: #FFFFFF; display: flex; align-items: center; gap: 10px; }
+.a11y-title svg { width: 24px; height: 24px; flex-shrink: 0; }
+.a11y-title:focus { outline: none; }
+.a11y-title:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 4px; border-radius: 4px; }
+.a11y-close {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent; color: #FFFFFF; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.a11y-close:hover { background: rgba(255, 255, 255, 0.15); }
+.a11y-close:focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; }
+.a11y-close svg { width: 18px; height: 18px; }
+
+.a11y-body { padding: 6px 16px 16px; }
+.a11y-section { margin-top: 14px; }
+.a11y-ui .a11y-section-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--a-muted); letter-spacing: 0.04em; }
+
+/* Text size row */
+.a11y-size {
+  direction: ltr; display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 8px;
+  background: var(--a-tile); border-radius: 12px; padding: 6px;
+}
+.a11y-size button {
+  height: 44px; border-radius: 10px; border: 1px solid var(--a-line); background: var(--a-bg);
+  color: var(--a-text); cursor: pointer; font: 700 20px/1 Arial, sans-serif;
+}
+.a11y-size button:hover { border-color: var(--a-accent); }
+.a11y-size button:disabled { opacity: 0.35; cursor: not-allowed; }
+.a11y-size button:focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; }
+.a11y-size-value { text-align: center; font-weight: 700; font-size: 16px; }
+.a11y-ui[dir="rtl"] .a11y-size-value { direction: rtl; }
+.a11y-size-value small { display: block; font-weight: 400; font-size: 12px; color: var(--a-muted); }
+
+/* Toggle tiles */
+.a11y-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.a11y-tile {
+  position: relative; min-height: 84px; padding: 10px 6px 8px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 12px; border: 2px solid transparent; background: var(--a-tile); color: var(--a-text);
+  font: inherit; font-size: 13px; font-weight: 600; line-height: 1.25; text-align: center; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.a11y-tile:hover { background: var(--a-tile-hover); border-color: var(--a-line); }
+.a11y-tile:focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; }
+.a11y-tile svg { width: 26px; height: 26px; flex-shrink: 0; }
+.a11y-tile[aria-pressed="true"] { background: var(--a-accent); color: var(--a-accent-text); border-color: var(--a-accent); }
+/* Two-column rows: icon beside the label */
+.a11y-grid--rows { grid-template-columns: repeat(2, 1fr); }
+.a11y-grid--rows .a11y-tile {
+  min-height: 52px; flex-direction: row; justify-content: flex-start; gap: 10px;
+  padding: 8px 12px; text-align: start;
+}
+.a11y-grid--rows .a11y-tile svg { width: 22px; height: 22px; }
+.a11y-grid--rows .a11y-tile .a11y-check { top: 50%; margin-top: -9px; inset-inline-end: 8px; }
+.a11y-grid--rows .a11y-tile[aria-pressed="true"] { padding-inline-end: 32px; }
+.a11y-tile .a11y-check {
+  position: absolute; top: 5px; inset-inline-end: 5px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--a-accent-text); color: var(--a-accent); display: none;
+  align-items: center; justify-content: center;
+}
+.a11y-tile .a11y-check svg { width: 12px; height: 12px; }
+.a11y-tile[aria-pressed="true"] .a11y-check { display: flex; }
+
+/* Footer */
+.a11y-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--a-line); display: grid; gap: 10px; }
+.a11y-reset {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px;
+  border-radius: 50px; border: 2px solid var(--a-text); background: transparent; color: var(--a-text);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.a11y-reset:hover { background: var(--a-tile); }
+.a11y-reset:focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; }
+.a11y-reset svg { width: 18px; height: 18px; }
+.a11y-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: 14px; }
+.a11y-links a { color: var(--a-text); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.a11y-links a:focus-visible { outline: 3px solid #FFB000; outline-offset: 2px; border-radius: 3px; }
+
+@media (max-width: 520px) {
+  .a11y-toggle { left: 16px; bottom: 16px; width: 52px; height: 52px; }
+  .a11y-panel { left: 8px; right: 8px; bottom: 80px; width: auto; max-height: calc(100vh - 96px); }
+}
+@media print { .a11y-ui, .a11y-skip, .a11y-guide-mask { display: none !important; } }
+
+/* ==========================================================================
+   Page adjustments. Selector "body :not(.a11y-ui, .a11y-ui *)" means:
+   every page element except the accessibility menu.
+   ========================================================================== */
+
+/* ── Dark high contrast: white text on black, yellow links ─────────── */
+html.a11y-contrast-dark, html.a11y-contrast-dark body { background: #000000 !important; color: #FFFFFF !important; }
+html.a11y-contrast-dark body :not(.a11y-ui, .a11y-ui *, svg, svg *, img, video, iframe, picture) {
+  background-color: transparent !important; background-image: none !important;
+  color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF !important;
+  border-color: #FFFFFF !important; box-shadow: none !important; text-shadow: none !important;
+}
+html.a11y-contrast-dark body :not(.a11y-ui, .a11y-ui *)::before,
+html.a11y-contrast-dark body :not(.a11y-ui, .a11y-ui *)::after {
+  background-color: transparent !important; background-image: none !important;
+  color: #FFFFFF !important; border-color: #FFFFFF !important; box-shadow: none !important;
+}
+html.a11y-contrast-dark body .a11y-opaque { background-color: #000000 !important; }
+html.a11y-contrast-dark body a:not(.a11y-ui *),
+html.a11y-contrast-dark body a:not(.a11y-ui *) :not(svg, svg *) {
+  color: #FFE500 !important; -webkit-text-fill-color: #FFE500 !important;
+  text-decoration: underline !important; text-underline-offset: 3px;
+}
+html.a11y-contrast-dark body :is(input, select, textarea):not(.a11y-ui *) { border: 1px solid #FFFFFF !important; }
+html.a11y-contrast-dark body :is(input, textarea):not(.a11y-ui *)::placeholder { color: #CFCFCF !important; -webkit-text-fill-color: #CFCFCF !important; }
+html.a11y-contrast-dark body :is(.active, [aria-pressed="true"], [aria-current="page"]):not(.a11y-ui *) { outline: 2px solid #FFE500 !important; outline-offset: 2px; }
+html.a11y-contrast-dark body img[src*="LOGO"]:not(.a11y-ui *) { filter: brightness(0) invert(1) !important; }
+
+/* ── Light high contrast: black text on white, blue links ──────────── */
+html.a11y-contrast-light, html.a11y-contrast-light body { background: #FFFFFF !important; color: #000000 !important; }
+html.a11y-contrast-light body :not(.a11y-ui, .a11y-ui *, svg, svg *, img, video, iframe, picture) {
+  background-color: transparent !important; background-image: none !important;
+  color: #000000 !important; -webkit-text-fill-color: #000000 !important;
+  border-color: #000000 !important; box-shadow: none !important; text-shadow: none !important;
+}
+html.a11y-contrast-light body :not(.a11y-ui, .a11y-ui *)::before,
+html.a11y-contrast-light body :not(.a11y-ui, .a11y-ui *)::after {
+  background-color: transparent !important; background-image: none !important;
+  color: #000000 !important; border-color: #000000 !important; box-shadow: none !important;
+}
+html.a11y-contrast-light body .a11y-opaque { background-color: #FFFFFF !important; }
+html.a11y-contrast-light body a:not(.a11y-ui *),
+html.a11y-contrast-light body a:not(.a11y-ui *) :not(svg, svg *) {
+  color: #0000C8 !important; -webkit-text-fill-color: #0000C8 !important;
+  text-decoration: underline !important; text-underline-offset: 3px;
+}
+html.a11y-contrast-light body :is(input, select, textarea):not(.a11y-ui *) { border: 1px solid #000000 !important; }
+html.a11y-contrast-light body :is(input, textarea):not(.a11y-ui *)::placeholder { color: #444444 !important; -webkit-text-fill-color: #444444 !important; }
+html.a11y-contrast-light body :is(.active, [aria-pressed="true"], [aria-current="page"]):not(.a11y-ui *) { outline: 2px solid #0000C8 !important; outline-offset: 2px; }
+html.a11y-contrast-light body img[src*="LOGO"]:not(.a11y-ui *) { filter: brightness(0) !important; }
+
+/* ── Grayscale. A filter on the root element keeps fixed elements fixed. */
+html.a11y-grayscale { filter: grayscale(100%); }
+
+/* ── Readable font ─────────────────────────────────────────────────── */
+html.a11y-readable-font body :not(.a11y-ui, .a11y-ui *, svg, svg *) {
+  font-family: Arial, 'Segoe UI', Helvetica, sans-serif !important;
+}
+
+/* ── Text spacing (WCAG 1.4.12 reference values) ───────────────────── */
+html.a11y-spacing body :is(p, li, dd, dt, label, td, th, blockquote, figcaption, h1, h2, h3, h4, h5, h6, a, span, button):not(.a11y-ui *) {
+  line-height: 1.8 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important;
+}
+
+/* ── Highlight links ───────────────────────────────────────────────── */
+html.a11y-links body a:not(.a11y-ui *) {
+  text-decoration: underline !important; text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+  outline: 2px solid currentColor !important; outline-offset: 3px !important; border-radius: 3px;
+}
+
+/* ── Highlight headings ────────────────────────────────────────────── */
+html.a11y-headings body :is(h1, h2, h3, h4, h5, h6):not(.a11y-ui *) {
+  outline: 2px dashed currentColor !important; outline-offset: 6px !important; border-radius: 4px;
+}
+
+/* ── Stop animations and transitions ───────────────────────────────── */
+html.a11y-stop-motion *, html.a11y-stop-motion *::before, html.a11y-stop-motion *::after {
+  animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important;
+}
+
+/* ── Large cursor ──────────────────────────────────────────────────── */
+html.a11y-big-cursor, html.a11y-big-cursor * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M9 4v36l9-9 6 14 6-2.6-6-13.4h13z' fill='black' stroke='white' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 9 4, auto !important;
+}
+
+/* ── Strong focus indicator ────────────────────────────────────────── */
+html.a11y-focus *:focus {
+  outline: 3px solid #FFB000 !important; outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #000000 !important;
+}
+
+/* ── Reading mask: dims the page above and below the pointer ───────── */
+.a11y-guide-mask {
+  position: fixed; left: 0; right: 0; z-index: 9998; pointer-events: none;
+  background: rgba(0, 0, 0, 0.55);
+}
+.a11y-guide-mask--top { top: 0; }
+.a11y-guide-mask--bottom { bottom: 0; }
